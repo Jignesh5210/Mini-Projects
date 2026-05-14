@@ -1,0 +1,295 @@
+
+/* Testing Styling only  */
+
+/* * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.Main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    gap: 20px;
+}
+
+.Main h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.musicBox {
+    width: 40vw;
+    height: 45vh;
+    border: 1px solid red;
+    border-radius: 10px;
+}
+
+.musicBox .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+
+.musicBar {
+    width: 40vw;
+    height: 20px;
+    border: 2px solid black;
+    border-radius: 10px;
+}
+
+.progressBar {
+    width: 0%;
+    height: 100%;
+    position: relative;
+    background-color: black;
+    border-radius: 5%;
+    border: 3px solid black;
+}
+
+.progressBar .circle {
+    position: absolute;
+    left: 97%;
+    bottom: -8px;
+    width: 2vw;
+    height: 4vh;
+    background-color: red;
+    border-radius: 50%;
+}
+
+.timer {
+    display: flex;
+    justify-content: space-between;
+    width: 40vw;
+    font-size: 14px;
+    color: black;
+}
+
+
+.controls button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: black;
+    color: white;
+    cursor: pointer;
+    margin: 0 10px;
+} */
+
+
+
+
+
+
+
+
+
+
+
+/* Real- Styling */
+
+/* Import a super clean, modern font */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* 1. THE ANIMATED PREMIUM BACKGROUND */
+body {
+    /* A deep, rich gradient that slowly shifts */
+    background: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #0f172a);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* This perfectly centers the player on the screen */
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 2. THE FROSTED GLASS PLAYER CARD */
+.Main {
+    background: rgba(255, 255, 255, 0.03); /* Extremely sheer white */
+    backdrop-filter: blur(20px); /* The frosted glass effect */
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Subtle glass edge */
+    border-radius: 35px;
+    padding: 40px 30px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6); /* Deep shadow for 3D pop */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    width: 90vw;
+    max-width: 400px; /* Perfect mobile-app size */
+}
+
+.Main h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    /* Gradient text for the title */
+    background: linear-gradient(to right, #1db954, #1ed760);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+
+/* 3. SCROLLING MUSIC NAME (MARQUEE) */
+.musicName {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    /* Fades the text beautifully at the edges */
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.musicName h2 {
+    display: inline-block;
+    font-size: 24px;
+    font-weight: 600;
+    padding-left: 100%;
+    animation: marquee 12s linear infinite;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* 4. PREMIUM ALBUM ART */
+.musicBox {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    /* Shadow below + highlight inside creates a bezel effect */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255,255,255,0.1);
+    overflow: hidden;
+}
+
+.musicBox .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Image zooms slightly when you hover over the player */
+.Main:hover .musicBox .image {
+    transform: scale(1.05);
+}
+
+/* 5. GLOWING PROGRESS BAR */
+.musicBar {
+    width: 100%;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    margin-top: 5px;
+}
+
+.progressBar {
+    width: 0%;
+    height: 100%;
+    position: relative;
+    background: linear-gradient(90deg, #1db954, #1ed760);
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(29, 185, 84, 0.6); /* The green glow */
+    transition: width 0.1s linear;
+}
+
+/* Hidden knob that pops out smoothly */
+.progressBar .circle {
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%) scale(0); /* Hidden state */
+    width: 14px;
+    height: 14px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy pop */
+}
+
+.musicBar:hover .progressBar .circle {
+    transform: translateY(-50%) scale(1); /* Popped out state */
+}
+
+/* 6. TIMERS */
+.timer {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 13px;
+    color: #94a3b8;
+    font-weight: 500;
+    margin-top: -15px;
+}
+
+/* 7. CIRCULAR PREMIUM CONTROLS */
+.controls {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.controls button {
+    width: 55px;
+    height: 55px;
+    font-size: 10px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50%; /* Perfect circles */
+    background: rgba(255, 255, 255, 0.08); /* Sheer glass buttons */
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.controls button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* THE PLAY BUTTON (Make it pop!) */
+.controls button:nth-child(2) {
+    width: 75px;
+    height: 75px;
+    background: #1db954;
+    color: #121212;
+    font-size: 18px;
+    box-shadow: 0 10px 25px rgba(29, 185, 84, 0.4);
+}
+
+.controls button:nth-child(2):hover {
+    background: #1ed760;
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: 0 15px 35px rgba(29, 185, 84, 0.6);
+}
